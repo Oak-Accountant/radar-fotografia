@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: mesmo catálogo dos painéis de Natal e Coffee Break, aqui para serviços de fotografia,
-   filmagem e cobertura de eventos. Ponto de saída: Itapeva/SP; região = até 60 km; raio de 300 km em SP e no PR.
+   filmagem e cobertura de eventos. Ponto de saída: Itapeva/SP; região = até 60 km; SP e PR inteiros.
    Paleta da Duarte Carvalho Consultoria (azul-marinho) com verde-folha no destaque. */
 :root {
   --papel: #f5f4f1;
@@ -217,7 +217,7 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
   <header>
     <div class="marca"><div class="selo" aria-hidden="true">DC</div><div>Preparado por <b>Duarte Carvalho Consultoria</b> para <b>Leto</b> · SP e PR a partir de Itapeva · <span id="coleta">PNCP</span></div></div>
     <h1>Radar Fotografia: licitações de <em>fotografia, filmagem e cobertura de eventos</em> perto de Itapeva</h1>
-    <p class="sub">Licitações com proposta aberta em SP e no PR até 300 km de Itapeva, separadas entre a região de Itapeva (até 60 km) e o restante. Cada ficha traz prazo, valor, itens com preço máximo e a distância de Itapeva.</p>
+    <p class="sub">Licitações com proposta aberta em todo o estado de SP e no PR, separadas entre a região de Itapeva (até 60 km) e o restante. Cada ficha traz prazo, valor, itens com preço máximo e a distância de Itapeva.</p>
     <div class="placar" id="placar"></div>
   </header>
 
@@ -239,8 +239,8 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
         </div>
         <div class="campo">
           <label for="f-km">Distância de Itapeva (ponto de saída)</label>
-          <input type="range" id="f-km" min="25" max="300" step="25" value="300">
-          <span class="valor-range" id="f-km-v">até 300 km</span>
+          <input type="range" id="f-km" min="25" max="700" step="25" value="700">
+          <span class="valor-range" id="f-km-v">até 700 km</span>
         </div>
         <div class="campo">
           <span class="rot">Tipo</span>
@@ -305,7 +305,7 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
           <div class="cartao"><h4>Mais perto de Itapeva</h4><ol class="ranking" id="ranking"></ol></div>
         </div>
       </div>
-      <p class="nota" id="nota-fonte">Fonte: Portal Nacional de Contratações Públicas (PNCP), busca de licitações com proposta aberta em SP e no PR até 300 km de Itapeva (SP) (concorrência eletrônica, pregão eletrônico e presencial, e dispensa; data e hora no topo da página). Itens, preços máximos e documentos (edital, termo de referência e anexos) vêm da API do PNCP; os documentos abrem direto no PNCP. Distâncias em linha reta a partir de Itapeva, aproximadas; a estrada é maior. Ficaram de fora compra de câmeras e equipamentos, aerofotogrametria, monitoramento por câmeras, radiologia e fotocópias. Antes de decidir, leia o edital: atestados, portfólio, uso de imagem, prazo de entrega do material e forma de pagamento estão lá.</p>
+      <p class="nota" id="nota-fonte">Fonte: Portal Nacional de Contratações Públicas (PNCP), busca de licitações com proposta aberta em todo o estado de SP e no PR (distância medida a partir de Itapeva/SP) (concorrência eletrônica, pregão eletrônico e presencial, e dispensa; data e hora no topo da página). Itens, preços máximos e documentos (edital, termo de referência e anexos) vêm da API do PNCP; os documentos abrem direto no PNCP. Distâncias em linha reta a partir de Itapeva, aproximadas; a estrada é maior. Ficaram de fora compra de câmeras e equipamentos, aerofotogrametria, monitoramento por câmeras, radiologia e fotocópias. Antes de decidir, leia o edital: atestados, portfólio, uso de imagem, prazo de entrega do material e forma de pagamento estão lá.</p>
     </main>
   </div>
 </div>
@@ -564,8 +564,8 @@ function trocarVista(v) {
 
 /* memória do filtro só neste navegador */
 const IDS = ["f-busca", "f-km", "f-vmin", "f-vmax", "f-abertas", "f-hist", "f-ordem"];
-function salvar() { try { localStorage.setItem("fotografia-filtros-v1", JSON.stringify(Object.fromEntries(IDS.map((id) => [id, $(id).type === "checkbox" ? $(id).checked : $(id).value])))); } catch (e) {} }
-function restaurar() { try { const s = JSON.parse(localStorage.getItem("fotografia-filtros-v1") || "{}"); IDS.forEach((id) => { if (id in s) { if ($(id).type === "checkbox") $(id).checked = s[id]; else $(id).value = s[id]; } }); } catch (e) {} }
+function salvar() { try { localStorage.setItem("fotografia-filtros-v2", JSON.stringify(Object.fromEntries(IDS.map((id) => [id, $(id).type === "checkbox" ? $(id).checked : $(id).value])))); } catch (e) {} }
+function restaurar() { try { const s = JSON.parse(localStorage.getItem("fotografia-filtros-v2") || "{}"); IDS.forEach((id) => { if (id in s) { if ($(id).type === "checkbox") $(id).checked = s[id]; else $(id).value = s[id]; } }); } catch (e) {} }
 
 document.addEventListener("input", (ev) => { if (ev.target.closest(".filtros") || ev.target.id === "f-ordem") aplicar(); });
 document.addEventListener("click", (ev) => {
